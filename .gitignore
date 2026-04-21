@@ -1,0 +1,17 @@
+node_modules/
+Kehitysehdotukset.txt
+
+# Test artifacts
+tester/*.png
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+
+# Logs
+logs/

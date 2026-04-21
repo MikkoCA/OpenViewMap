@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Map Quizzer Pro",
+  "version": "1.5",
+  "description": "Hide labels on OpenStreetMap and Google Maps for geography practice.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "declarativeNetRequest",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.openstreetmap.org/*",
+    "https://tile.openstreetmap.org/*",
+    "https://*.tile-cyclosm.openstreetmap.fr/*",
+    "https://api.thunderforest.com/*",
+    "https://tile.tracestrack.com/*",
+    "https://*.tile.openstreetmap.fr/*",
+    "https://vector.openstreetmap.org/*",
+    "https://api.maptiler.com/*",
+    "https://*.basemaps.cartocdn.com/*",
+    "https://www.google.com/maps/*",
+    "https://www.google.fi/maps/*"
+  ],
+  "action": {},
+  "background": {
+    "service_worker": "src/scripts/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.openstreetmap.org/*"
+      ],
+      "js": ["src/scripts/inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.openstreetmap.org/*",
+        "https://www.google.com/maps/*",
+        "https://www.google.fi/maps/*"
+      ],
+      "js": ["src/scripts/content.js"],
+      "css": ["src/styles/content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
